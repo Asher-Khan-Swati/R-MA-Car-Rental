@@ -1,0 +1,415 @@
+.logo{
+
+    img {
+           width: 122px;
+        height: 100px;
+        margin-left: 91px;
+}
+}
+.Menu ul li {
+        display: inline-block;
+    margin-top: 41px;
+    margin-left: 80px;
+ 
+ 
+ 
+
+}
+.Menu li a{
+    text-decoration: none;
+    color:navy;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+   padding: 30px;
+      font-weight: bold;
+}
+
+.Menu a:hover{
+    background-color:navy;
+    color: aliceblue;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.banner {
+   background:url(./images/istockphoto-1419724017-612x612.jpg) 0 0;
+    background-size: cover;
+    height: 518px;
+   
+}
+.heading-banner h1,p{
+    background-color: white;
+    margin-top: 30px;
+    color:navy;
+    padding: 10px;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+}
+
+/* Carousel images */
+.carousel-item img {
+  height: 90vh; /* fullscreen height */
+  object-fit: cover; /* crop nicely */
+  filter: brightness(70%); /* darken image for text readability */
+}
+
+/* Captions (text on slider) */
+.carousel-caption {
+  bottom: 20%;
+  text-align: left;
+}
+
+.carousel-caption h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+  animation: fadeInDown 1s ease-in-out;
+}
+
+.carousel-caption p {
+  font-size: 1.3rem;
+  color: black;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.6);
+  animation: fadeInUp 1.2s ease-in-out;
+}
+
+/* Controls (arrows) */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-size: 100%, 100%;
+  filter: invert(100%);
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 5%;
+}
+
+/* Animation effects */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive text */
+@media (max-width: 768px) {
+  .carousel-caption h1 {
+    font-size: 2rem;
+  }
+  .carousel-caption p {
+    font-size: 1rem;
+  }
+}
+
+.col-4 i.fa{
+
+  font-size: 70px;
+  color: orangered;
+  margin-left: 70px;
+}
+.section{
+  padding: 50px;
+}
+.col-4 h2{
+  padding: 10px;
+  margin-left: 40px;
+}
+.col-4 p{
+     margin-top: -18px;
+}
+
+.moto{
+  padding: 50px;
+  background-color: orangered;
+}
+.moto h1{
+  margin-left: 180px;
+  color: black;
+  margin-top: 40px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+.moto p{
+  background-color: orangered;
+  color: black;
+  margin-left: 350px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.moto2{
+  padding: 50px;
+  background-color:navy;
+}
+.moto2 h1{
+  margin-left: 300px;
+  color: black;
+  margin-top: 40px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+.moto2 p{
+  background-color:navy;
+  color: black;
+  margin-left: 220px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.footer {
+  background-color: orangered;
+  font-size: 15px;
+}
+
+.footer a:hover {
+  color:navy;
+  transition: 0.3s;
+}
+
+.footer .btn-outline-light:hover {
+  background-color: orangered;
+  color: #000;
+}
+
+.footer hr {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.heading-banner h1, p {
+    
+    margin-top: 30px;
+    color: navy;
+    padding: 10px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+
+
+
+.quick-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-3 {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  padding: 10px 0;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  border: none;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-3:hover {
+  background: linear-gradient(135deg, #2a5298, #1e3c72);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+
+.btn-3:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn-3:hover {
+  background: linear-gradient(135deg,navy, #1e3c72);
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px rgba(30, 60, 114, 0.6);
+}
+.company-info {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.company-info:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.company-title {
+  color: #0d2b6b;
+  font-size: 1.4rem;
+  position: relative;
+  display: inline-block;
+}
+
+.company-title::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #0d2b6b, #2a5298);
+  margin: 8px auto 0;
+  border-radius: 2px;
+}
+
+.company-desc {
+  color: #333;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.company-desc span {
+  color: #0d2b6b;
+  font-weight: 600;
+}
+.contact-info {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border-radius: 15px;
+  padding: 25px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.contact-info:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.contact-title {
+  color: #0d2b6b;
+  position: relative;
+  text-align: center;
+}
+
+.contact-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin: 8px auto 0;
+  background: linear-gradient(90deg, #0d2b6b, #2a5298);
+  border-radius: 2px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  color: #333;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.contact-item i {
+  font-size: 1.2rem;
+  color: #0d2b6b;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.contact-item a {
+  color: #333;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-item:hover i {
+  transform: scale(1.2);
+  color: #2a5298;
+}
+
+.contact-item:hover a {
+  color: #0d2b6b;
+}
+
+.social-section {
+  text-align: center;
+}
+
+.social-title {
+  color: #0d2b6b;
+  position: relative;
+}
+
+.social-title::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  margin: 8px auto 0;
+  background: linear-gradient(90deg, #0d2b6b, #2a5298);
+  border-radius: 2px;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.social-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0d2b6b;
+  font-size: 1.2rem;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-5px) scale(1.1);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Platform-specific hover colors */
+.facebook:hover {
+  background: #3b5998;
+}
+
+.instagram:hover {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+.twitter:hover {
+  background: #000000; /* Twitter X black */
+}
+
+.linkedin:hover {
+  background: #0077b5;
+}

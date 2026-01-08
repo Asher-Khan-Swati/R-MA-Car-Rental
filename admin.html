@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Mobi Car Rental</title>
+  <link rel="stylesheet" href="bootstrap.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+  <style>
+    body {
+      background: #f4f6f9;
+      font-family: "Poppins", sans-serif;
+      padding: 15px;
+      transition: all 0.3s ease;
+    }
+    body.dark {
+      background: #1e1e1e;
+      color: #f1f1f1;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, #ff6600, #ff3300);
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    h2 {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+    }
+
+    .header-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    input#searchInput {
+      padding: 8px 15px;
+      border-radius: 30px;
+      border: 1px solid #ddd;
+      outline: none;
+      min-width: 200px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: scale(1.05); }
+
+    .btn-light-mode {
+      background: #fff;
+      color: #ff3300;
+    }
+    .btn-light-mode:hover { background: #ffe8e0; }
+
+    .btn-export {
+      background: white;
+      color: #007bff;
+    }
+    .btn-export:hover { background: #e8f0ff; }
+
+    .btn-logout {
+      background: #dc3545;
+      color: white;
+    }
+    .btn-logout:hover { background: #b02a37; }
+
+    .stats-container {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 15px 20px;
+      flex: 1;
+      min-width: 160px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    body.dark .stat-card { background: #2b2b2b; color: white; }
+
+    .table-container {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 15px;
+      overflow-x: auto;
+      animation: fadeIn 0.6s ease;
+    }
+
+    body.dark .table-container { background: #2b2b2b; color: white; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+    }
+
+    th {
+      background: #ff4500;
+      color: #fff;
+      text-align: left;
+      padding: 12px;
+      font-size: 0.9rem;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+      font-size: 0.9rem;
+    }
+
+    .btn-delete {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-delete:hover { background: #b02a37; }
+
+    select.status-select {
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      padding: 5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #28a745;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-header">
+    <h2><i class="bi bi-speedometer2"></i> Admin Dashboard</h2>
+    <div class="header-controls">
+      <input type="text" id="searchInput" placeholder="🔍 Search by name or car">
+      <button class="btn btn-export" id="exportCSV"><i class="bi bi-download"></i> Export CSV</button>
+      <button class="btn btn-light-mode" id="toggleMode"><i class="bi bi-moon-stars-fill"></i> Dark Mode</button>
+
+      <!-- LOGOUT BUTTON -->
+      <button class="btn btn-logout" id="logoutBtn">
+        <i class="bi bi-box-arrow-right"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <div class="stats-container">
+    <div class="stat-card">Total Bookings: <span id="totalBookings">0</span></div>
+    <div class="stat-card" style="color:green">Confirmed: <span id="confirmedCount">0</span></div>
+    <div class="stat-card" style="color:orange">Pending: <span id="pendingCount">0</span></div>
+    <div class="stat-card" style="color:red">Cancelled: <span id="cancelledCount">0</span></div>
+  </div>
+
+  <div class="table-container">
+    <table id="bookingTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Car</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="bookingData">
+        <tr><td colspan="8" class="text-center">Loading bookings...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="toast" class="toast">Action completed ✅</div>
+
+  <script type="module">
+
+    /* ==============================
+       Firebase Initialization
+    ============================== */
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
+    import { getDatabase, ref, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-database.js";
+
+    import { 
+      getAuth, 
+      onAuthStateChanged, 
+      signOut 
+    } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAln50mETyDLnT3kgzj6hhXDrkwQ_wOKD0",
+      authDomain: "mobi-s-site.firebaseapp.com",
+      databaseURL: "https://mobi-s-site-default-rtdb.firebaseio.com",
+      projectId: "mobi-s-site",
+      storageBucket: "mobi-s-site.appspot.com",
+      messagingSenderId: "618796684737",
+      appId: "1:618796684737:web:9730944bd55122426a8b40",
+      measurementId: "G-P0LTHYMC1K"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const auth = getAuth(app);
+
+    /* ==============================
+       PROTECT ADMIN PAGE  
+    ============================== */
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        // If no user is logged in → redirect to login page
+        window.location.href = "admin-login.html";
+      }
+    });
+
+    /* ==============================
+       LOGOUT FUNCTION
+    ============================== */
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      signOut(auth)
+        .then(() => {
+          alert("Logged out successfully!");
+          window.location.href = "admin-login.html";
+        })
+        .catch((error) => {
+          alert("Logout Error: " + error.message);
+        });
+    });
+
+    /* ==============================
+       BOOKINGS DASHBOARD FUNCTIONS
+    ============================== */
+
+    const bookingTable = document.getElementById("bookingData");
+    const totalBookings = document.getElementById("totalBookings");
+    const confirmedCount = document.getElementById("confirmedCount");
+    const pendingCount = document.getElementById("pendingCount");
+    const cancelledCount = document.getElementById("cancelledCount");
+    const searchInput = document.getElementById("searchInput");
+    const toast = document.getElementById("toast");
+    const exportBtn = document.getElementById("exportCSV");
+
+    const bookingsRef = ref(db, "bookings");
+    let bookings = {};
+
+    onValue(bookingsRef, (snapshot) => {
+      bookings = snapshot.val() || {};
+      renderBookings();
+    });
+
+    function renderBookings() {
+      bookingTable.innerHTML = "";
+      const entries = Object.entries(bookings);
+      totalBookings.textContent = entries.length;
+
+      let confirmed = 0, pending = 0, cancelled = 0;
+
+      entries.forEach(([id, b], index) => {
+        if (b.status === "confirmed") confirmed++;
+        else if (b.status === "pending") pending++;
+        else if (b.status === "cancelled") cancelled++;
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${b.car || "-"}</td>
+          <td>${b.name || "-"}</td>
+          <td>${b.email || "-"}</td>
+          <td>${b.phone || "-"}</td>
+          <td>${b.date || "-"}</td>
+          <td>
+            <select class="status-select" data-id="${id}">
+              <option value="pending" ${b.status === "pending" ? "selected" : ""}>Pending</option>
+              <option value="confirmed" ${b.status === "confirmed" ? "selected" : ""}>Confirmed</option>
+              <option value="cancelled" ${b.status === "cancelled" ? "selected" : ""}>Cancelled</option>
+            </select>
+          </td>
+          <td><button class="btn-delete" data-id="${id}"><i class="bi bi-trash3-fill"></i> Delete</button></td>
+        `;
+        bookingTable.appendChild(row);
+      });
+
+      confirmedCount.textContent = confirmed;
+      pendingCount.textContent = pending;
+      cancelledCount.textContent = cancelled;
+      attachEvents();
+    }
+
+    function attachEvents() {
+      document.querySelectorAll(".status-select").forEach((sel) => {
+        sel.addEventListener("change", async () => {
+          const id = sel.dataset.id;
+          const status = sel.value;
+          await update(ref(db, `bookings/${id}`), { status });
+          showToast("Status updated ✅");
+        });
+      });
+
+      document.querySelectorAll(".btn-delete").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.id;
+          if (confirm("Delete this booking?")) {
+            await remove(ref(db, `bookings/${id}`));
+            showToast("Booking deleted ✅");
+          }
+        });
+      });
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    searchInput.addEventListener("input", () => {
+      const filter = searchInput.value.toLowerCase();
+      Array.from(bookingTable.getElementsByTagName("tr")).forEach((row) => {
+        const cells = row.getElementsByTagName("td");
+        if (cells.length > 0) {
+          const car = cells[1].textContent.toLowerCase();
+          const name = cells[2].textContent.toLowerCase();
+          row.style.display = car.includes(filter) || name.includes(filter) ? "" : "none";
+        }
+      });
+    });
+
+    exportBtn.addEventListener("click", () => {
+      const rows = [["Car","Name","Email","Phone","Date","Status"]];
+      Object.values(bookings).forEach(b => {
+        rows.push([b.car || "-", b.name || "-", b.email || "-", b.phone || "-", b.date || "-", b.status || "-"]);
+      });
+      const csvContent = rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv" });
+      const a = document.createElement("a");
+      const dateStr = new Date().toISOString().replace(/[:.]/g, "-");
+      a.href = URL.createObjectURL(blob);
+      a.download = `MobiBookings_${dateStr}.csv`;
+      a.click();
+      showToast("Bookings exported to CSV ✅");
+    });
+
+    document.getElementById("toggleMode").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+    });
+
+  </script>
+
+</body>
+</html>

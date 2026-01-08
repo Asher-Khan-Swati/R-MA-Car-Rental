@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Details</title>
+  <link rel="stylesheet" href="bootstrap.css">
+  <style>
+    body { background: #f4f4f4; font-family: Arial; }
+    .car-details {
+      max-width: 900px;
+      margin: 50px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .car-details img {
+      width: 100%;
+      border-radius: 15px;
+      transition: transform 0.3s;
+    }
+    .car-details img:hover {
+      transform: scale(1.05);
+    }
+    .car-details h2 { color: #0d2b6b; margin-top: 20px; }
+    .car-details p { font-size: 1.1rem; margin-top: 10px; }
+    .back-btn, .book-btn {
+      display: inline-block;
+      margin-top: 20px;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 25px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .back-btn:hover, .book-btn:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="car-details">
+    <img id="carImage" src="" alt="">
+    <h2 id="carName"></h2>
+    <p id="carPrice"></p>
+    <p id="carDesc"></p>
+    <a href="Rent.html" class="back-btn">← Back to Cars</a>
+  
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById("carName").textContent = params.get("name");
+    document.getElementById("carPrice").textContent = params.get("price");
+    document.getElementById("carDesc").textContent = params.get("desc");
+    document.getElementById("carImage").src = params.get("img");
+
+    document.getElementById("bookNow").href = `booking.html?car=${params.get("name")}&price=${params.get("price")}`;
+  </script>
+</body>
+</html>

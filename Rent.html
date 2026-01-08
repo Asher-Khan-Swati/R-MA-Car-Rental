@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobi's Site</title>
+    <link rel="stylesheet" href="Rent.css">
+    <link rel="stylesheet" href="bootstrap.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<div class="containeer sticky-top" style="background-color:  orangered" >
+<div class="row">
+<div class="col-4 logo">
+<a href="Home.html"><img style="border-radius: 100px; padding: 5px;"  src="images\602416784_25984656857837186_3387776059425898225_n.jpg" alt="logo"></a>  
+</div>
+<div class="col-8 Menu">
+<ul>
+<li><a href="Rent.html">Rent</a></li>
+<li><a href="about.html">About Us</a></li>
+<li><a href="contact.html">Contact Us</a></li>
+<li><a href="admin-login.html">Sign Up</a></li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="row justify-content-center mt-5 mb-5">
+  <!-- Card 1 -->
+  <div class="col-md-4">
+    <div class="car-card" onclick="openCarDetails('Range Rover', 'Rs 7,000 / day', 'Luxury SUV with premium comfort and off-road power.', 'images/images (1).jpg')">
+      <div class="card-img-container">
+        <img src="images/images (1).jpg" class="card-img-top" alt="Range Rover">
+      </div>
+      <div class="card-body text-center">
+        <h5 class="car-title">Range Rover</h5>
+        <p class="car-price">Rs <span>7,000</span> / day</p>
+        <a href="booking-form.html" class="book-btn" onclick="event.stopPropagation(); openBookingForm('Range Rover', 'Rs 7,000 / day')">Book Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="col-md-4">
+    <div class="car-card" onclick="openCarDetails('Toyota Corolla', 'Rs 3,000 / day', 'Fuel-efficient sedan with a smooth driving experience.', 'images/images.jpg')">
+      <div class="card-img-container">
+        <img src="images/images.jpg" class="card-img-top" alt="Toyota Corolla">
+      </div>
+      <div class="card-body text-center">
+        <h5 class="car-title">Toyota Corolla</h5>
+        <p class="car-price">Rs <span>3,000</span> / day</p>
+        <a href="booking-form.html" class="book-btn" onclick="event.stopPropagation(); openBookingForm('Toyota Corolla', 'Rs 3,000 / day')">Book Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+ <!-- Card 3 -->
+  <div class="col-md-4">
+    <div class="car-card" onclick="openCarDetails('Prado Hillux', 'Rs 55,000 / day', 'Luxury SUV with premium comfort and off-road power.', 'images/images (2).jpg')">
+      <div class="card-img-container">
+        <img src="images/images (2).jpg" class="card-img-top" alt="Range Rover">
+      </div>
+      <div class="card-body text-center">
+        <h5 class="car-title">Prado Hillux</h5>
+        <p class="car-price">Rs <span>55,000</span> / day</p>
+        <a href="booking-form.html" class="book-btn" onclick="event.stopPropagation(); openBookingForm('Range Rover', 'Rs 7,000 / day')">Book Now</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Card 4 -->
+  <div class="col-md-4">
+    <div class="car-card" onclick="openCarDetails('Mehran', 'Rs 5,000 / day', 'Luxury SUV with premium comfort and off-road power.', 'images/77f078fa-802e-45f0-806e-6375e9796917.jpg')">
+      <div class="card-img-container">
+        <img src="images/77f078fa-802e-45f0-806e-6375e9796917.jpg" class="card-img-top" alt="Range Rover">
+      </div>
+      <div class="card-body text-center">
+        <h5 class="car-title">Mehran</h5>
+        <p class="car-price">Rs <span>5,000</span> / day</p>
+        <a href="booking-form.html" class="book-btn" onclick="event.stopPropagation(); openBookingForm('Range Rover', 'Rs 7,000 / day')">Book Now</a>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+<!-- Footer -->
+<footer class="footer  pt-5 pb-4">
+<div class="container text-center text-md-start">
+<div class="row text-center text-md-start">
+
+<!-- Column 1: Logo & About -->
+<div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3 company-info">
+  <h5 class="company-title text-uppercase mb-4 fw-bold">R&MA Car Rental</h5>
+  <p class="company-desc">
+    Drive your freedom with <span>R&MA Car Rental</span>. Affordable, reliable, and premium rides for every journey — anytime, anywhere.
+  </p>
+</div>
+
+
+<!-- Column 2: Quick Links -->
+<div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+  <h5 class="text-uppercase mb-4 fw-bold" style="color: navy;">Quick Links</h5>
+  <div class="quick-links">
+    <a href="Home.html" class="btn-3">Home</a>
+    <a href="Rent.html" class="btn-3">Rent</a>
+    <a href="about.html" class="btn-3">About Us</a>
+    <a href="contact.html" class="btn-3">Contact</a>
+      <a href="admin-login.html" class="btn-3">Sign Up</a>
+  </div>
+</div>
+
+
+      <!-- Column 3: Contact Info -->
+<div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3 contact-info">
+  <h5 class="text-uppercase mb-4 fw-bold contact-title">Contact</h5>
+
+    <div class="contact-item">
+    <i class="bi bi-house-door-fill"></i>
+    <span>1/88 Kembla Street , Wollongong, NSW, Australia, New South Wales</span>
+  </div>
+
+  <div class="contact-item">
+    <i class="bi bi-envelope-fill"></i>
+    <a href="mailto:info@mobirental.com">rmautopartners@gmail.com</a>
+  </div>
+
+  <div class="contact-item">
+    <i class="bi bi-phone-fill"></i>
+    <a href="tel:+923001234567">+61 493 437 397</a>
+  </div>
+
+  <div class="contact-item">
+    <i class="bi bi-whatsapp"></i>
+    <a href="https://wa.me/923339876543" target="_blank">WhatsApp: +61 493 437 397</a>
+  </div>
+</div>
+
+
+
+      <!-- Column 4: Social Media -->
+<div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3 social-section">
+  <h5 class="text-uppercase mb-4 fw-bold social-title">Follow Us</h5>
+  <div class="social-icons">
+    <a href="https://web.facebook.com/profile.php?id=61585566336501" class="social-icon facebook"><i class="bi bi-facebook"></i></a>
+    <a href="#" class="social-icon instagram"><i class="bi bi-instagram"></i></a>
+    <a href="#" class="social-icon twitter"><i class="bi bi-twitter-x"></i></a>
+    <a href="#" class="social-icon linkedin"><i class="bi bi-linkedin"></i></a>
+  </div>
+</div>
+</div>
+</div>
+</div>
+</footer>
+
+    
+</body>
+<script>
+  // Function to show car details page
+  function openCarDetails(name, price, description, image) {
+    const url = `car-detail.html?name=${encodeURIComponent(name)}&price=${encodeURIComponent(price)}&desc=${encodeURIComponent(description)}&img=${encodeURIComponent(image)}`;
+    window.location.href = url;
+  }
+
+  // Function to open booking form
+  function openBookingForm(carName, carPrice) {
+    const url = `booking-confirm.html?car=${encodeURIComponent(carName)}&price=${encodeURIComponent(carPrice)}`;
+    window.location.href = url;
+  }
+</script>
+<script>
+window.addEventListener("scroll", () => {
+  document.querySelectorAll(".car-card").forEach(card => {
+    const rect = card.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 100) {
+      card.style.opacity = "1";
+      card.style.transform = "translateY(0)";
+    }
+  });
+});
+</script>
+
+<style>
+.car-card {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.6s ease;
+}
+</style>
+
+</html>
